@@ -6,6 +6,7 @@ cd "$(dirname "$0")/.."
 family_name=${FIRACODE_FAMILY_NAME:-"Fira Code NL"}
 
 ttf_dir="distr/ttf/${family_name}"
+vttf_dir="distr/variable_ttf/${family_name}"
 woff_dir="distr/woff2/${family_name}"
 
 echo "=============="
@@ -18,10 +19,10 @@ rm -rf "${woff_dir:?}/"*
 
 # requires woff2_compress (get from https://github.com/bramstein/homebrew-webfonttools)
 
-for ttf in "${ttf_dir}/"*.ttf; do
+for ttf in "${ttf_dir}/"*.ttf "${vttf_dir}/"*.ttf; do
 	echo "woff2_compress ${ttf}"
 	woff2_compress "${ttf}"
 done
 
-mv "${ttf_dir}/"*.woff2 "${woff_dir}"
+mv "${ttf_dir}/"*.woff2 "${vttf_dir}/"*.woff2 "${woff_dir}"
 rm -f "${woff_dir}/FiraCodeNL-Retina.woff2"
