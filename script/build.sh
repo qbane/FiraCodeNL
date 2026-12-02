@@ -96,8 +96,8 @@ fi
 
 ./build_otf.sh "${weights[@]}"
 ./build_ttf.sh "${weights[@]}"
-# ./build_variable.sh
+./build_variable.sh
 ./build_woff2.sh
-# ./build_woff.sh
+./build_woff.sh
 
 rm -f "${FIRACODE_GLYPHS_FILE}"
